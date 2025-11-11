@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TaskMate — Reminders & Excel Export</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- SheetJS for Excel export -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>TaskMate</h1>
+      <p class="tagline">A simple task manager to add, edit, and track your tasks — export them anytime to Excel (.xlsx).</p>
+    </header>
+
+    <section class="new-task">
+      <input id="title" placeholder="Task title" />
+      <input id="desc" placeholder="Task description" />
+      <select id="status">
+        <option value="Pending">Pending</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Completed">Completed</option>
+      </select>
+      <input id="start" type="datetime-local" title="Start date & time" />
+      <input id="deadline" type="datetime-local" title="Deadline date & time" />
+      <select id="reminder">
+        <option value="0">No reminder</option>
+        <option value="5">5 minutes before</option>
+        <option value="10" selected>10 minutes before</option>
+        <option value="30">30 minutes before</option>
+        <option value="60">1 hour before</option>
+      </select>
+      <button id="addBtn">Add Task</button>
+    </section>
+
+    <section class="controls">
+      <button id="exportBtn">Export to Excel (.xlsx)</button>
+      <button id="notifyPermBtn">Enable Notifications</button>
+      <button id="clearBtn">Clear All</button>
+    </section>
+
+    <section class="tasks">
+      <table id="tasksTable">
+        <thead>
+          <tr>
+            <th>Task ID</th>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Status</th>
+            <th>Start</th>
+            <th>Deadline</th>
+            <th>Reminder</th>
+            <th>Time Left</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="tasksBody"></tbody>
+      </table>
+    </section>
+
+    <footer>Made with ⚡ by TaskMate — frontend-only (localStorage)</footer>
+  </div>
+
+  <!-- Edit modal -->
+  <div id="editModal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <h3>Edit Task</h3>
+      <input id="edit_title" placeholder="Task title" />
+      <input id="edit_desc" placeholder="Task description" />
+      <select id="edit_status">
+        <option value="Pending">Pending</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Completed">Completed</option>
+      </select>
+      <input id="edit_start" type="datetime-local" />
+      <input id="edit_deadline" type="datetime-local" />
+      <select id="edit_reminder">
+        <option value="0">No reminder</option>
+        <option value="5">5 minutes before</option>
+        <option value="10">10 minutes before</option>
+        <option value="30">30 minutes before</option>
+        <option value="60">1 hour before</option>
+      </select>
+      <div class="modal-actions">
+        <button id="saveEdit">Save</button>
+        <button id="cancelEdit">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app_v2.js"></script>
+</body>
+</html>

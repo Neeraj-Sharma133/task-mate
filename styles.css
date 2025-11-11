@@ -1,0 +1,31 @@
+*{box-sizing:border-box;font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;}
+body{background:linear-gradient(180deg,#f6fbff,#ffffff);margin:0;padding:24px;color:#1f2937;}
+.container{max-width:1100px;margin:0 auto;background:white;padding:20px;border-radius:12px;box-shadow:0 6px 24px rgba(16,24,40,0.08);}
+header h1{margin:0;font-size:28px;}
+.tagline{margin:4px 0 16px;color:#374151;}
+.new-task{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;align-items:center;}
+.new-task input, .new-task select{padding:10px;border:1px solid #e5e7eb;border-radius:8px;}
+.new-task input[type="datetime-local"]{min-width:210px;}
+.new-task input, .new-task select{height:40px;}
+.new-task #addBtn{padding:10px 14px;border:0;background:#0ea5a4;color:white;border-radius:8px;cursor:pointer;}
+.controls{display:flex;gap:8px;margin-bottom:12px;}
+.controls button{padding:8px 12px;border:0;background:#111827;color:white;border-radius:8px;cursor:pointer;}
+.controls #clearBtn{background:#ef4444;}
+.controls #notifyPermBtn{background:#2563eb;}
+.tasks table{width:100%;border-collapse:collapse;margin-top:8px;}
+.tasks th, .tasks td{padding:8px;border-bottom:1px solid #f3f4f6;text-align:left;font-size:13px;vertical-align:middle;}
+.tasks tr:hover{background:#fafafa;}
+.actions button{margin-right:6px;padding:6px 8px;border-radius:6px;border:0;cursor:pointer;}
+.actions .edit{background:#f59e0b;color:white;}
+.actions .delete{background:#ef4444;color:white;}
+.badge{display:inline-block;padding:4px 8px;border-radius:999px;background:#f3f4f6;color:#111827;font-size:12px;}
+.overdue{background:#fee2e2;color:#b91c1c;}
+.soon{background:#fff7ed;color:#92400e;}
+.footer{margin-top:16px;color:#6b7280;font-size:13px;text-align:center;}
+/* modal */
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.4);}
+.modal[aria-hidden="false"]{display:flex;}
+.modal-content{background:white;padding:18px;border-radius:12px;min-width:320px;max-width:560px;box-shadow:0 6px 30px rgba(2,6,23,0.2);}
+.modal-content input, .modal-content select{width:100%;margin-bottom:8px;padding:8px;border-radius:8px;border:1px solid #e5e7eb;}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end;}
+.modal-actions button{padding:8px 12px;border-radius:8px;border:0;cursor:pointer;}
